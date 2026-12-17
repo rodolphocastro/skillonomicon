@@ -5,7 +5,7 @@ description: Use whenever you're in an active user session, as a session is wrap
 
 # Feedback Flywheel
 
-Allows agents to "self-improve" based on human feedback at the end of a session or whenever it realizes changes were done to its set of instructions (such as a `AGENTS.md` or a `CLAUDE.md` file).
+Allows agents to "self-improve" based on human feedback at the end of a session or whenever it realizes changes were done to its set of instructions (such as a `AGENTS.md`, a `CLAUDE.md` file or a `apm.yml` definition).
 
 Project-specific guardrails or guidance (be it human or agent focused) should take precedence over the conventions outlined in this skill.
 
@@ -28,19 +28,16 @@ For this skill consider keep the following files / repositories within the repos
 - `.agents/feedback/` - main directory for whatever is done with this skill
 - `.agents/feedback/sessions.jsonl` - a `JSONL` (append-only) file to store decisions made during feedback sessions
 
-Guidelines for you, the LLM, as you act using this skill:
-
-- Whenever you commit changes due to this skill (be it to an instructions file or )
-
 ## Routine: `init`
 
 Purpose: Scaffold the files that are maintained by this skill on a project.
 
 Instructions:
 
-1. Create the `.agents/feedback/sessions.jsonl` file, empty
-2. Ensure the newly created file isn't filtered by `.gitignore`
-3. If it is: prompt the user if it's okay to "un" ignore that file as it'll serve as the raw storage for feedback
+1. If not clearly state in the context so far ensure that the user agrees with initialization
+2. Create the `.agents/feedback/sessions.jsonl` file, empty
+3. Ensure the newly created file isn't filtered by `.gitignore`
+4. If it is: prompt the user if it's okay to "un" ignore that file as it'll serve as the raw storage for feedback
 
 Once you're done commit this as a single commit, authored by you (the LLM) and not by the user.
 
