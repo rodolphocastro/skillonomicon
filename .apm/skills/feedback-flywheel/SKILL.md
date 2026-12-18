@@ -58,21 +58,19 @@ Each step is broken down in the sections below:
 
 ### Ensuring the current goal / session's goal is clear
 
-1. Based on the context so far, either:
-  1. Check for the latest goal the operator might have stated, keep it in mind as `proposedGoal`
-  2. Check the context and infer the goal, keep it in mind as `proposedGoal`
-2. Prompt the user to confirm the goal you stored as `proposedGoal` or to reinstate the latest goal
-3. Based on the user's response store it as `goal`
+1. Set `proposedGoal` to the latest goal the operator stated. Only if they stated none, infer it from the session context
+2. Ask the operator to confirm `proposedGoal` or to correct it
+3. Store the confirmed or corrected answer as `goal`. Do not continue until the operator has answered
 4. Move into the next step
 
 ### Gather feedback for the goal
 
-1. Confirm if the operator has feedback based on the goal, if the operator has no feedback stop the skill
-2. Prompt the user for:
+1. Ask the operator if they have feedback on `goal`. If they have none, stop the skill: do not log an entry (not even an empty one), change any file or commit
+2. Prompt the operator for:
  1. What went well on this session?
- 2. What didn't went well?
+ 2. What didn't go well?
  3. Any suggestions on what to improve?
-3. Keep the results in mind as `capturedFeedback`
+3. Keep the answers in mind as `capturedFeedback`. Record only what the operator said: leave unanswered questions as empty lists and never write feedback on their behalf. If no operator is available to answer (e.g. a non-interactive run), stop the skill
 4. Move into the next step
 
 ### Capture feedback into the sessions' file
@@ -87,17 +85,19 @@ Each step is broken down in the sections below:
 ### Propose changes and commit
 
 1. Gather context from the existing harness files (such as `AGENTS.md` and others)
-2. Given the context you gathered and the feedback you received, answer (in order of highest-to-lowest priority):
+2. Given the context you gathered and the feedback you received, answer all four questions below; do not stop at the first "yes":
   1. Are there instructions that contradict the expected result?
   2. Are there instructions that could be removed from the harness that would improve the next session?
-  3. Are there instructions that could be updated from the harness that would improve the next session?
+  3. Are there instructions that could be updated in the harness that would improve the next session?
   4. Are there instructions missing from the harness that could be added to improve the next session?
-3. Consolidate your answers into a single plan on changes that could be done to improve the harness
-4. Provide the plan to the operator (in the best possible way your harness allows) for review
-5. Based on the operator review:
-  1. If the operator disagrees with the plan: stop the skill
-  2. If the operator suggests changed to the plan: adopt them
-6. Commit the changes as yourself (the LLM) and do not Co-Author the operator 
+3. Consolidate your answers into a single plan of changes to the harness, ordered by the question they came from (1 is the highest priority, 4 the lowest). If all answers are "no", tell the operator and stop the skill
+4. Provide the plan to the operator (in the best possible way your harness allows) for review. Do not edit any harness file before the operator explicitly approves the plan
+5. Based on the operator's review:
+  1. If the operator approves the plan: apply it, only as approved
+  2. If the operator suggests changes: revise the plan and go back to step 4
+  3. If the operator rejects the plan: stop the skill without editing harness files. The feedback entry already committed stays
+  4. If the answer is unclear: ask again; do not treat it as approval
+6. Commit the applied changes as yourself (the LLM) and do not Co-Author the operator
 
 ## Routine: `reflect`
 
