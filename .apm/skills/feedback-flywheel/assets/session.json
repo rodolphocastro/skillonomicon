@@ -1,0 +1,14 @@
+{
+  "sessionInfo": {
+    "goal": "<goal>",
+    "user": "<user>",
+    "agentTool": "<agent-tool>",
+    "model": "<model>",
+    "timestamp": "<timestamp>"
+  },
+  "feedback": {
+    "good": ["<went-well>"],
+    "bad": ["<did-not-go-well>"],
+    "suggestions": ["<suggestion>"]
+  }
+}
