@@ -23,6 +23,7 @@ You may also:
 
 | Name | Skill (APM) | When to use? | Command |
 | --- | --- | --- | --- |
+| C4 Model | [c4-model](.apm/skills/c4-model) | When documenting architecture with C4 diagrams, maintained with Structurizr | `apm install rodolphocastro/skillonomicon --skill c4-model` |
 | Lean Guardrails | [lean-guardrails](.apm/skills/lean-guardrails) | When you need very lightweight guardrails for a project | `apm install rodolphocastro/skillonomicon --skill lean-guardrails` |
 
 ## Contributing to the project
