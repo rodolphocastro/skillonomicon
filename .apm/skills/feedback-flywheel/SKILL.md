@@ -36,10 +36,10 @@ Purpose: Scaffold the files that are maintained by this skill on a project.
 
 Instructions:
 
-1. If not clearly state in the context so far ensure that the user agrees with initialization
+1. If not clearly stated in the context so far, ensure that the user agrees with initialization. If they decline, stop the skill without creating, changing or committing anything
 2. Create the `.agents/feedback/sessions.jsonl` file, empty
 3. Ensure the newly created file isn't filtered by `.gitignore`
-4. If it is: prompt the user if it's okay to "un" ignore that file as it'll serve as the raw storage for feedback
+4. If it is: prompt the user if it's okay to "un" ignore that file as it'll serve as the raw storage for feedback. If they decline, delete the file you just created and stop the skill without committing
 
 Once you're done commit this as a single commit, authored by you (the LLM) and not by the user.
 
@@ -88,10 +88,14 @@ Each step is broken down in the sections below:
   - `good`, `bad` and `suggestions`: from `capturedFeedback`, one string per point, or `[]` if there are none
   - If a source for `user`, `harness`, `model` or `timestamp` gives nothing, write `"unknown"`. Do not guess
 3. Write the entry as compact JSON on a single line. Inside string values, escape `"` as `\"`, `\` as `\\`, and write line breaks as `\n`
-4. Append that line to `.agents/feedback/sessions.jsonl` without rewriting existing lines. Use your file editing tool or a method that does not let a shell interpret the content, and make sure the new entry starts on its own line
-5. Read the appended line back and check that it is valid JSON. If a JSON tool is already available (e.g. `jq`, `python`, `node`), use it. Otherwise check it by eye. Never install anything for this
-6. Commit it as the Operator but Co-Author as yourself
-7. Move into the next step
+4. Before saving, show the operator the entry in a readable form (goal, user, what went well, what didn't, suggestions) and ask something like "Hey, did I get this right?". Mention that it will be committed to the repository
+  1. If they correct or remove something, update the entry and ask again
+  2. If they don't want it saved, stop the skill without writing or committing anything
+  3. Continue only once they confirm
+5. Append that line to `.agents/feedback/sessions.jsonl` without rewriting existing lines. Use your file editing tool or a method that does not let a shell interpret the content, and make sure the new entry starts on its own line
+6. Read the appended line back and check that it is valid JSON. If a JSON tool is already available (e.g. `jq`, `python`, `node`), use it. Otherwise check it by eye. Never install anything for this
+7. Commit it as the Operator but Co-Author as yourself
+8. Move into the next step
 
 ### Propose changes and commit
 
@@ -112,8 +116,8 @@ Each step is broken down in the sections below:
 
 ## Routine: `reflect`
 
-WIP
+Not implemented yet. Tell the user and stop the skill; do not improvise this routine.
 
 ## Routine: `retro`
 
-WIP
+Not implemented yet. Tell the user and stop the skill; do not improvise this routine.
