@@ -1,6 +1,6 @@
 ---
 name: feedback-flywheel
-description: Use whenever you're in an active user session, as a session is wrapping or you detect changes to AGENTS.md (or similar files).
+description: Use when the user asks to give or record feedback on a session, or agrees to do so after you offer as the session wraps up.
 ---
 
 # Feedback Flywheel
@@ -56,11 +56,13 @@ Instructions:
 3. Capture the feedback into the sessions file
 4. Propose changes based on the feedback and have them committed
 
+Before any of these steps: this routine needs an operator who can answer. If none is available (e.g. a non-interactive run), stop the skill without changing any file or committing.
+
 Each step is broken down in the sections below:
 
 ### Ensuring the current goal / session's goal is clear
 
-1. Set `proposedGoal` to the latest goal the operator stated. Only if they stated none, infer it from the session context
+1. Set `proposedGoal` to the main task the operator asked for in this session, not counting small follow-ups or the feedback request itself. If there were several main tasks, list them and ask which one the feedback is about. Only if the operator stated none, infer it from the session context
 2. Ask the operator to confirm `proposedGoal` or to correct it
 3. Store the confirmed or corrected answer as `goal`. Do not continue until the operator has answered
 4. Move into the next step
@@ -72,7 +74,7 @@ Each step is broken down in the sections below:
  1. What went well on this session?
  2. What didn't go well?
  3. Any suggestions on what to improve?
-3. Keep the answers in mind as `capturedFeedback`. Record only what the operator said: leave unanswered questions as empty lists and never write feedback on their behalf. If no operator is available to answer (e.g. a non-interactive run), stop the skill
+3. Keep the answers in mind as `capturedFeedback`. Record only what the operator said: leave unanswered questions as empty lists and never write feedback on their behalf.
 4. Move into the next step
 
 ### Capture feedback into the sessions' file
