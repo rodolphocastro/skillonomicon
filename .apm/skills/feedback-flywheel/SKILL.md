@@ -28,6 +28,8 @@ For this skill consider keep the following files / repositories within the repos
 - `.agents/feedback/` - main directory for whatever is done with this skill
 - `.agents/feedback/sessions.jsonl` - a `JSONL` (append-only) file to store decisions made during feedback sessions
 
+For every "commit" this skill suggests stage only the files touched by this skill. Do not push changes to remote or merge branches as part of this skill.
+
 ## Routine: `init`
 
 Purpose: Scaffold the files that are maintained by this skill on a project.
@@ -76,7 +78,13 @@ Each step is broken down in the sections below:
 ### Capture feedback into the sessions' file
 
 1. Use the [session asset](./assets/session.json) as a template
-2. Fill out the attributes on the template with what you have kept in mind so far plus context from the session
+2. Replace every `<placeholder>` in the template, using only these sources. None of the placeholders may remain in the entry:
+  - `goal`: the confirmed `goal`
+  - `user`: the output of `git config user.name`
+  - `harness` and `model`: what your context states about the tool and model you are running as
+  - `timestamp`: the output of `date -u +%Y-%m-%dT%H:%M:%SZ`
+  - `good`, `bad` and `suggestions`: from `capturedFeedback`, one string per point, or `[]` if there are none
+  - If a source for `user`, `harness`, `model` or `timestamp` gives nothing, write `"unknown"`. Do not guess
 3. "Squash" the `json` into a single line
 4. Append it to `.agents/feedback/sessions.jsonl`
 5. Commit it as the Operator but Co-Author as yourself

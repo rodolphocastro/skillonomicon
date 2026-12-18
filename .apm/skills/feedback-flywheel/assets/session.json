@@ -1,21 +1,14 @@
 {
   "sessionInfo": {
-    "goal": "fix stuff",
-    "user": "john doe",
-    "harness": "claude code",
-    "model": "sonnet-5.5",
-    "timestamp": "2026-12-17T23:41:00Z"
+    "goal": "<goal>",
+    "user": "<user>",
+    "harness": "<harness>",
+    "model": "<model>",
+    "timestamp": "<timestamp>"
   },
   "feedback": {
-    "good": [
-      "string array"
-    ],
-    "bad": [
-      "string array"
-    ],
-    "suggestions":
-    [
-      "string array"
-    ]
+    "good": ["<went-well>"],
+    "bad": ["<did-not-go-well>"],
+    "suggestions": ["<suggestion>"]
   }
 }
