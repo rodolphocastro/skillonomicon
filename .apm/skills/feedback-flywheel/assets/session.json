@@ -2,7 +2,7 @@
   "sessionInfo": {
     "goal": "<goal>",
     "user": "<user>",
-    "harness": "<harness>",
+    "agentTool": "<agent-tool>",
     "model": "<model>",
     "timestamp": "<timestamp>"
   },

@@ -30,6 +30,18 @@ For this skill consider keep the following files / repositories within the repos
 
 For every "commit" this skill suggests stage only the files touched by this skill. Do not push changes to remote or merge branches as part of this skill.
 
+## Harness files
+
+A harness file is any file in this repository that changes how an agent behaves in a future session: instructions it reads, skills or commands it can invoke, and configuration such as hooks or permissions. File names vary between tools.
+
+To find them:
+
+1. Start with the instruction files and skills you know were loaded in this session
+2. Add the files those reference, and any others your tool is documented to load
+3. If unsure whether a file counts, ask the operator
+
+Only edit files inside this repository. If a file is generated from a source (e.g. by a package manager or compiler), edit the source. If the fix belongs outside the repository, such as in a user-level config, tell the operator and leave it unchanged.
+
 ## Routine: `init`
 
 Purpose: Scaffold the files that are maintained by this skill on a project.
@@ -83,10 +95,10 @@ Each step is broken down in the sections below:
 2. Replace every `<placeholder>` in the template, using only these sources. None of the placeholders may remain in the entry:
   - `goal`: the confirmed `goal`
   - `user`: the output of `git config user.name`
-  - `harness` and `model`: what your context states about the tool and model you are running as
+  - `agentTool` and `model`: what your context states about the tool and model you are running as
   - `timestamp`: the output of `date -u +%Y-%m-%dT%H:%M:%SZ`
   - `good`, `bad` and `suggestions`: from `capturedFeedback`, one string per point, or `[]` if there are none
-  - If a source for `user`, `harness`, `model` or `timestamp` gives nothing, write `"unknown"`. Do not guess
+  - If a source for `user`, `agentTool`, `model` or `timestamp` gives nothing, write `"unknown"`. Do not guess
 3. Write the entry as compact JSON on a single line. Inside string values, escape `"` as `\"`, `\` as `\\`, and write line breaks as `\n`
 4. Before saving, show the operator the entry in a readable form (goal, user, what went well, what didn't, suggestions) and ask something like "Hey, did I get this right?". Mention that it will be committed to the repository
   1. If they correct or remove something, update the entry and ask again
@@ -99,14 +111,14 @@ Each step is broken down in the sections below:
 
 ### Propose changes and commit
 
-1. Gather context from the existing harness files (such as `AGENTS.md` and others)
+1. Gather context from the existing [harness files](#harness-files)
 2. Given the context you gathered and the feedback you received, answer all four questions below; do not stop at the first "yes":
   1. Are there instructions that contradict the expected result?
   2. Are there instructions that could be removed from the harness that would improve the next session?
   3. Are there instructions that could be updated in the harness that would improve the next session?
   4. Are there instructions missing from the harness that could be added to improve the next session?
 3. Consolidate your answers into a single plan of changes to the harness, ordered by the question they came from (1 is the highest priority, 4 the lowest). If all answers are "no", tell the operator and stop the skill
-4. Provide the plan to the operator (in the best possible way your harness allows) for review. Do not edit any harness file before the operator explicitly approves the plan
+4. Provide the plan to the operator (in the best possible way your agent tool allows) for review. Do not edit any harness file before the operator explicitly approves the plan
 5. Based on the operator's review:
   1. If the operator approves the plan: apply it, only as approved
   2. If the operator suggests changes: revise the plan and go back to step 4
