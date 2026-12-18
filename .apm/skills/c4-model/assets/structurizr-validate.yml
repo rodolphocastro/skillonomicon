@@ -1,0 +1,21 @@
+name: Validate architecture model
+
+on:
+  pull_request:
+    paths:
+      - "docs/architecture/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the Structurizr workspace
+        run: >
+          docker run --rm
+          -v "$PWD/docs/architecture:/usr/local/structurizr"
+          structurizr/structurizr:2026.10.26
+          validate -workspace workspace.dsl
