@@ -23,7 +23,10 @@ So, by default, the source of truth is a Structurizr DSL workspace and any other
 
 1. **Look for an existing model**: `*.dsl` files containing `workspace`, `workspace.json`, and C4 diagrams in docs. Extend what is there instead of starting a second model.
 2. **Gather facts** from the code and configuration: entry points, compose / Kubernetes / IaC files, connection strings (names only, never values), API clients, queue publishers and consumers. Ask the user about what the repository cannot show, such as the people who use the system and why. Do not invent elements; list your assumptions.
-3. **Write or update the workspace**. To start one, copy [assets/workspace.dsl](assets/workspace.dsl) to `docs/architecture/workspace.dsl` (or the project's docs location) and replace the example elements.
+3. **Write or update the workspace**. To start one:
+   1. Copy [assets/workspace.dsl](assets/workspace.dsl) to `docs/architecture/workspace.dsl` (or the project's docs location) and replace the example elements.
+   2. Add the entries of [assets/structurizr.gitignore](assets/structurizr.gitignore) to a `.gitignore` in the same folder, creating the file if needed and skipping lines already present. The local UI and exports write cache, logs and a `workspace.json` there; ignoring them keeps diffs down to the `.dsl`.
+   3. Check that `git status` shows `workspace.dsl` and `.gitignore` only, before committing.
 4. **Validate** every change, then **inspect**:
 
    ```bash
@@ -33,6 +36,14 @@ So, by default, the source of truth is a Structurizr DSL workspace and any other
 
    Validation errors must be fixed. Inspection findings are advice, even though they are labelled `ERROR` and make the command exit non-zero: fix the ones that are cheap and true, report the rest (missing documentation and decisions are common in a new model).
 5. **Let the user see it**: offer to set up the local UI with [assets/compose.structurizr.yaml](assets/compose.structurizr.yaml).
+
+## Layout is automatic
+
+This skill is opinionated: diagrams are laid out by Structurizr, never by hand.
+
+- Every view declares `autoLayout`. A view without it has no layout and renders badly.
+- The local UI runs read-only, so nobody drags boxes around and layout changes cannot end up in the repository. The compose asset takes care of that.
+- If a view is hard to read, fix the model: split the view, filter it with `include` / `exclude`, or tune `autoLayout`'s direction and spacing. Do not work around it with manual positioning.
 
 ## Which views to create
 

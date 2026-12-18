@@ -1,4 +1,5 @@
 // Starter workspace: replace the example elements with your own.
+// Every view uses autoLayout and the local UI is read-only: layout is never edited by hand.
 workspace "Bookshop" "Architecture of the Bookshop system." {
     !identifiers hierarchical
 

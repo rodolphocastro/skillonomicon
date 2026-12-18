@@ -20,7 +20,8 @@ workspace "Name" "Description" {
 
 ## Rules that avoid rework
 
-- **Give every view an explicit key.** Generated keys are not stable, and manual layout is lost when a key changes.
+- **Give every view an explicit key**, so it stays addressable and its URL stable.
+- **Give every view `autoLayout`** (`lr` suits wide systems, `tb` deep ones). Layout is never positioned by hand.
 - **Use `!identifiers hierarchical`**, so two systems can both have an `api`. Refer to nested elements as `shop.api`.
 - **Declare a relationship once**, at the most specific level that is true (`customer -> shop.web`). The wider relationships (`customer -> shop`) are implied.
 - The opening `{` goes at the end of its line and the closing `}` on its own line.

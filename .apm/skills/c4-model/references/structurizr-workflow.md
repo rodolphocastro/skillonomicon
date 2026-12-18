@@ -10,17 +10,21 @@ Copy [../assets/compose.structurizr.yaml](../assets/compose.structurizr.yaml) ne
 LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose -f compose.structurizr.yaml up
 ```
 
-Open <http://localhost:8080>. Edit the DSL and reload the page to see changes. If the project has a task runner, expose this and the validation as tasks.
+Open <http://localhost:8080>. The UI is read-only: edit the DSL and reload the page to see changes. If the project has a task runner, expose this and the validation as tasks.
 
 ## What to commit
 
-| Path | Commit? | Why |
-| --- | --- | --- |
-| `workspace.dsl` | Yes | Source of truth |
-| `workspace.json` | Yes, once views are laid out by hand | Holds the manual layout |
-| `.structurizr/` | No, add to `.gitignore` | Local cache and logs |
+Only the source: `workspace.dsl`, `.gitignore` and any `!docs` / `!adrs` folders. The compose asset starts the UI read-only, so the layout is never saved.
 
-Prefer `autoLayout`. Arrange by hand only when the automatic result is unreadable: remove `autoLayout` from that view, drag the elements in the local UI and commit `workspace.json`. Never edit `workspace.json` yourself.
+The local UI and exports write files next to the workspace. [../assets/structurizr.gitignore](../assets/structurizr.gitignore) ignores them:
+
+| Path | Why it is ignored |
+| --- | --- |
+| `.structurizr/` | Local cache, search index and logs |
+| `workspace.json` | Rewritten on each start; layout state makes diffs noisy |
+| `export/` | Generated output |
+
+Layout is automatic: every view has `autoLayout`. If one is unreadable, split or filter the view. Do not enable editing to drag elements, and do not commit a `workspace.json`.
 
 ## Exports
 
@@ -31,7 +35,7 @@ docker run --rm -v "$PWD/docs/architecture:/usr/local/structurizr" --user "$(id 
   structurizr/structurizr:2026.10.26 export -workspace workspace.dsl -format mermaid -output export
 ```
 
-Formats include `mermaid`, `plantuml/c4plantuml`, `json` and `static` (a website). PNG and SVG need a headless browser: use the image tag with the `-playwright` suffix. Export from `workspace.json` if views have manual layout.
+Formats include `mermaid`, `plantuml/c4plantuml`, `json` and `static` (a website). PNG and SVG need a headless browser: use the image tag with the `-playwright` suffix. 
 
 ## CI
 

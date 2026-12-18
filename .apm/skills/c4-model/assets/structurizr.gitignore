@@ -1,0 +1,11 @@
+# Structurizr: generated files, never commit them.
+# The .dsl is the only source of truth; layout comes from autoLayout.
+
+# Local cache, search index and logs
+.structurizr/
+
+# Written by the local UI on every start; contains layout state and noisy diffs
+workspace.json
+
+# Output of `structurizr export`
+export/

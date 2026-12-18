@@ -1,10 +1,12 @@
-# Local Structurizr UI, on http://localhost:8080
+# Local Structurizr UI, on http://localhost:8080 (read-only: layout comes from autoLayout in the DSL)
 services:
   structurizr:
     image: structurizr/structurizr:2026.10.26
     command: local
     # Run as the host user so generated files are not owned by another account
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      STRUCTURIZR_EDITABLE: "false"
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
