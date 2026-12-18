@@ -85,10 +85,11 @@ Each step is broken down in the sections below:
   - `timestamp`: the output of `date -u +%Y-%m-%dT%H:%M:%SZ`
   - `good`, `bad` and `suggestions`: from `capturedFeedback`, one string per point, or `[]` if there are none
   - If a source for `user`, `harness`, `model` or `timestamp` gives nothing, write `"unknown"`. Do not guess
-3. "Squash" the `json` into a single line
-4. Append it to `.agents/feedback/sessions.jsonl`
-5. Commit it as the Operator but Co-Author as yourself
-5. Move into the next step
+3. Write the entry as compact JSON on a single line. Inside string values, escape `"` as `\"`, `\` as `\\`, and write line breaks as `\n`
+4. Append that line to `.agents/feedback/sessions.jsonl` without rewriting existing lines. Use your file editing tool or a method that does not let a shell interpret the content, and make sure the new entry starts on its own line
+5. Read the appended line back and check that it is valid JSON. If a JSON tool is already available (e.g. `jq`, `python`, `node`), use it. Otherwise check it by eye. Never install anything for this
+6. Commit it as the Operator but Co-Author as yourself
+7. Move into the next step
 
 ### Propose changes and commit
 
