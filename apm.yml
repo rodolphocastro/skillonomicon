@@ -13,7 +13,6 @@ targets:
 - opencode
 dependencies:
   apm: []
-  mcp:
-  - io.github.github/github-mcp-server
+  mcp: []
 includes: auto
 scripts: {}
