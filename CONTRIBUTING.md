@@ -24,6 +24,16 @@ Official docs are available under [apm's own website](https://microsoft.github.i
 
 > If the skill contains many directives consider splitting it up between a SKILL.md + `references`, `assets` and `scripts` folders.
 
+### Keep the package skills-only
+
+Installing this package must add only the skills the consumer selected. The root package therefore ships skills and nothing else: no instructions, prompts, agents, hooks, MCP or LSP servers, executables, plugin manifests, or dependencies in [apm.yml](apm.yml).
+
+**Why:** the `skills:` filter (`--skill`) narrows skills only. Everything else in a package is installed no matter what the consumer selected. It can end up in their compiled `AGENTS.md`, or configure hooks and MCP servers without asking them.
+
+If you have something which should be invoked by name, such as a prompt, write it as a skill.
+
+The `Skills only` workflow enforces this with an allowlist, because APM reads primitives from many locations (`.apm/`, `.github/`, the repository root and more). If it fails on a harmless file, such as new documentation, add that exact path to the allowlist in [skills-only.yml](.github/workflows/skills-only.yml). Check [APM's package types](https://microsoft.github.io/apm/reference/package-types/) first to be sure APM doesn't deploy it.
+
 ### Publishing Versions
 
 1. If your Pull Request changes files under `.apm/` or [apm.yml](apm.yml), bump the `version` in [apm.yml](apm.yml) accordingly:

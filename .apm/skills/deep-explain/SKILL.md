@@ -1,4 +1,5 @@
 ---
+name: deep-explain
 description: Explain something in deep details but simple terms.
 argument-hint: "what needs to be explained"
 ---
@@ -8,6 +9,8 @@ Explain the subject below:
 <subject>
     $ARGUMENTS
 </subject>
+
+If the subject above is empty, or is a literal placeholder that starts with `$`, take the subject from the user's request.
 
 Shape of the answer:
 

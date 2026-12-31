@@ -1,0 +1,33 @@
+name: Skills only
+
+# Consumers' `skills:` filter narrows skills only, anything else in this package
+# installs regardless. See "Keep the package skills-only" in CONTRIBUTING.md.
+# No `paths` filter on purpose: a required check that never runs blocks the PR.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skills-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow only skills and repository housekeeping files
+        run: |
+          status=0
+          # An allowlist, so locations which APM learns to read later fail too.
+          allowed='^(\.apm/skills/[^/]+/.+|\.github/workflows/[^/]+\.yml|\.gitignore|apm\.yml|README\.md|CONTRIBUTING\.md|LICENSE)$'
+          while IFS= read -r file; do
+            echo "::error file=$file::Not allowed in a skills-only package: $file"
+            status=1
+          done < <(git ls-files | grep -Ev "$allowed")
+
+          count=$(yq '[(.dependencies, .devDependencies) | .[]? | .[]?] | length' apm.yml)
+          if [[ $count != 0 ]]; then
+            echo "::error file=apm.yml::apm.yml must not declare dependencies (found $count)"
+            status=1
+          fi
+          exit $status
