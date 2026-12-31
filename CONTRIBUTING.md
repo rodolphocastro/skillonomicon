@@ -26,13 +26,13 @@ Official docs are available under [apm's own website](https://microsoft.github.i
 
 ### Publishing Versions
 
-1. Bump the version in [apm.yml](apm.yml) accordingly:
+1. If your Pull Request changes files under `.apm/` or [apm.yml](apm.yml), bump the `version` in [apm.yml](apm.yml) accordingly:
    1. Major bump for breaking changes
    2. Minor bump for new features
    3. Patch bump for hotfixes
 2. Commit the bump on its own commit (usually with a `chore` convention)
 3. Merge your changes through a Pull Request, this will squash the commits but is expected
-4. Create a new tag `vx.y.z` where `x.y.z` matches the value defined on `apm.yml` on the merge commit
-5. Create a new release on GitHub with the tag and the new version as title
 
-> Optionally, the tag and the version may be both done through GitHub's web ui.
+The `Version check` workflow fails a Pull Request which changes those files without setting a higher version than `main`.
+
+Once merged, the `Release` workflow creates the `vx.y.z` tag and the GitHub release, with generated notes, matching the version on `apm.yml`. There's no need to tag by hand.

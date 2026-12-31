@@ -1,0 +1,26 @@
+name: Version check
+
+# No `paths` filter on purpose: a required check that never runs blocks the PR.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require a version bump when APM files change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --quiet "$BASE...HEAD" -- .apm apm.yml && exit 0
+          old=$(git show "$BASE:apm.yml" | yq .version)
+          new=$(yq .version apm.yml)
+          [[ $old != "$new" && $(printf '%s\n' "$old" "$new" | sort -V | tail -1) == "$new" ]] ||
+            { echo "::error file=apm.yml::Bump version in apm.yml above $old (found $new)"; exit 1; }
