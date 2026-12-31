@@ -34,13 +34,7 @@ For every "commit" this skill suggests stage only the files touched by this skil
 
 A harness file is any file in this repository that changes how an agent behaves in a future session: instructions it reads, skills or commands it can invoke, and configuration such as hooks or permissions. File names vary between tools.
 
-If the repository uses [APM](https://microsoft.github.io/apm) look for its `apm.yml` and its instructions, those should be your north-star for harness files in such cases.
-
-### Non-APM Harness
-
-> As of 2026-12-31 this is the most common scenario.
-
-Since APM isn't used you'll need to rely on the LLM's vendor standards and its files.
+If the repository uses [APM](https://microsoft.github.io/apm) (it has an `apm.yml`), also follow [APM harness](#apm-harness). Otherwise, rely on your tool vendor's conventions for which files it loads.
 
 To find them:
 
