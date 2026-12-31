@@ -34,6 +34,14 @@ For every "commit" this skill suggests stage only the files touched by this skil
 
 A harness file is any file in this repository that changes how an agent behaves in a future session: instructions it reads, skills or commands it can invoke, and configuration such as hooks or permissions. File names vary between tools.
 
+If the repository uses [APM](https://microsoft.github.io/apm) look for its `apm.yml` and its instructions, those should be your north-star for harness files in such cases.
+
+### Non-APM Harness
+
+> As of 2026-12-31 this is the most common scenario.
+
+Since APM isn't used you'll need to rely on the LLM's vendor standards and its files.
+
 To find them:
 
 1. Start with the instruction files and skills you know were loaded in this session
@@ -41,6 +49,14 @@ To find them:
 3. If unsure whether a file counts, ask the operator
 
 Only edit files inside this repository. If a file is generated from a source (e.g. by a package manager or compiler), edit the source. If the fix belongs outside the repository, such as in a user-level config, tell the operator and leave it unchanged.
+
+### APM harness
+
+If the repository has an `apm.yml`:
+
+- Edit and create instructions, prompts, agents, skills and hooks under `.apm/`, never in generated or installed copies.
+- Don't edit anything that came from a dependency. Tell the operator which package it belongs to, so it can be changed there.
+- After editing, regenerate the output as the repository's instructions describe, or with `apm install` followed by `apm compile` if they say nothing, and commit the generated files that are tracked.
 
 ## Routine: `init`
 
